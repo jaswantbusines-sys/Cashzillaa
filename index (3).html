@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CashZilla — Earn & Refer</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg:#0f1724; --card:#0b1220; --muted:#98a0b3;
+    --accent1:#06b6d4; --accent2:#10b981;
+    --glass: rgba(255,255,255,0.04);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#e6eef8;background:linear-gradient(180deg,#071026 0%, #07112b 100%);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;background:linear-gradient(90deg,var(--accent1),var(--accent2));border-bottom-left-radius:16px;border-bottom-right-radius:16px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#0ea5a4,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#022;box-shadow:0 6px 18px rgba(3,7,18,0.6)}
+  .brand h1{font-size:18px;margin:0;font-weight:700}
+  .brand p{margin:0;color:rgba(2,6,23,0.6);font-size:12px}
+  .header-actions{display:flex;gap:12px;align-items:center;color:#022}
+  .container{max-width:1100px;margin:26px auto;padding:0 18px}
+  .layout{display:grid;grid-template-columns:320px 1fr;gap:20px}
+  @media(max-width:920px){.layout{grid-template-columns:1fr}header{padding:14px} .logo{width:44px;height:44px}}
+
+  /* Left sidebar */
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--radius);padding:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+  nav button{display:block;width:100%;padding:12px;border-radius:10px;border:none;background:transparent;color:var(--muted);text-align:left;margin-bottom:8px;cursor:pointer;font-weight:600}
+  nav button.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#022}
+  .small{font-size:13px;color:var(--muted)}
+
+  /* Dashboard 4 blocks */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.grid4{grid-template-columns:1fr}}
+
+  .stat{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;align-items:center;gap:12px}
+  .stat .ico{width:48px;height:48;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));box-shadow:0 8px 20px rgba(2,6,23,0.6)}
+  .stat h4{margin:0;font-size:13px;color:var(--muted)}
+  .stat p{margin:0;font-size:20px;font-weight:700}
+
+  /* Buttons */
+  .btn{padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#022;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(3,7,18,0.5)}
+  .muted{color:var(--muted)}
+
+  /* Cards inside main */
+  .section{margin-top:14px}
+  .card .list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);backdrop-filter: blur(4px);z-index:40;visibility:hidden;opacity:0;transition:all .25s ease}
+  .modal.show{visibility:visible;opacity:1}
+  .modal-box{width:100%;max-width:480px;background:linear-gradient(180deg,#071126, #071430);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(2,6,23,0.7);color:#e6eef8}
+  .share-grid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .share-item{width:96px;height:96;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+  .share-item i{font-size:24px;color:var(--accent1)}
+
+  /* Footer */
+  footer{margin:28px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  /* small helpers */
+  .center{display:flex;align-items:center;gap:12px}
+  .ref-box{width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-weight:600}
+  .timer{font-weight:700;color:#ffb020;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">CZ</div>
+    <div>
+      <h1>CashZilla</h1>
+      <div class="small">Referral • Watch & Earn • Withdraw</div>
+    </div>
+  </div>
+  <div class="header-actions small">Logged in as <strong id="userIdHeader">User</strong></div>
+</header>
+
+<main class="container">
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="card">
+      <nav>
+        <button id="tabHome" class="active">Home</button>
+        <button id="tabRefer">Refer</button>
+        <button id="tabWatch">Watch & Earn</button>
+        <button id="tabWithdraw">Withdraw</button>
+      </nav>
+
+      <div class="section card" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small">Referral Code</div>
+            <div id="refCode" style="font-weight:800;letter-spacing:1px">----</div>
+          </div>
+          <div style="text-align:right">
+            <div class="small">Level</div>
+            <div id="levelTag">Level 1</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="small">Progress to next level</div>
+          <div style="width:100%;height:10px;background:rgba(255,255,255,0.03);border-radius:8px;margin-top:8px;overflow:hidden">
+            <div id="progressBar" style="height:10px;width:8%;background:linear-gradient(90deg,var(--accent1),var(--accent2))"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <section>
+      <!-- Home -->
+      <div id="homePage" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <h2 style="margin:0">Dashboard</h2>
+            <div class="small">Welcome back — auto updates enabled</div>
+          </div>
+          <div class="small">UPI: <strong>jaswantislive@axl</strong></div>
+        </div>
+
+        <div class="grid4 section">
+          <div class="stat">
+            <div class="ico"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div><h4>Balance</h4><p id="balance">₹0</p></div>
+          </div>
+
+          <div class="stat">
+            <div class="ico"><i class="fa-solid fa-chart-line"></i></div>
+            <div><h4>Total Earned</h4><p id="totalEarned">₹0</p></div>
+          </div>
+
+          <div class="stat">
+            <div class="ico"><i class="fa-solid fa-user-plus"></i></div>
+            <div><h4>Referrals</h4><p id="referrals">0</p></div>
+          </div>
+
+          <div class="stat">
+            <div class="ico"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div><h4>Clicks</h4><p id="clicks">0</p></div>
+          </div>
+        </div>
+
+        <div class="section" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+          <button class="btn" id="claimDaily">Claim Daily (₹20)</button>
+          <button class="btn" id="shareWhats">Share on WhatsApp (₹480)</button>
+          <button class="btn" id="generateRef">Generate Referral</button>
+        </div>
+      </div>
+
+      <!-- Refer Page -->
+      <div id="referPage" class="card" style="display:none">
+        <h2>Refer & Earn</h2>
+        <div class="small">Share your referral. Each referral: ₹250 • Each click: ₹17</div>
+
+        <div class="section">
+          <div class="ref-box" id="refLink"></div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn" id="copyRef">Copy Link</button>
+            <button class="btn" id="shareApps">Share via Apps</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h4 class="small muted">Refer History</h4>
+          <div id="referHistory" class="list small muted" style="max-height:220px;overflow:auto;margin-top:8px"></div>
+        </div>
+      </div>
+
+      <!-- Watch Page -->
+      <div id="watchPage" class="card" style="display:none">
+        <h2>Watch & Earn</h2>
+        <div class="small">Open a random video and stay for 6 minutes. Close early — no reward.</div>
+
+        <div class="section" style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn" id="watchBtn">Watch 6 min (₹100)</button>
+          <div class="timer" id="watchTimer"></div>
+        </div>
+      </div>
+
+      <!-- Withdraw Page -->
+      <div id="withdrawPage" class="card" style="display:none">
+        <h2>Withdraw</h2>
+        <div class="small">Withdraw allowed after Level 4 and balance ≥ ₹5000</div>
+
+        <div class="section">
+          <div class="withdraw-form" style="display:flex;flex-direction:column;gap:8px;max-width:420px">
+            <select id="withdrawMethod" class="ref-box">
+              <option>UPI</option><option>PhonePe</option><option>Paytm</option>
+            </select>
+            <input id="withdrawTarget" class="ref-box" placeholder="UPI ID / Phone" />
+            <input id="withdrawAmount" class="ref-box" placeholder="Amount (₹)" type="number" />
+            <button class="btn" id="requestWithdraw">Request Withdraw</button>
+          </div>
+          <div style="margin-top:12px">
+            <h4 class="small muted">Withdraw History</h4>
+            <div id="withdrawHistory" class="list small muted" style="max-height:200px;overflow:auto;margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <footer>© CashZilla — Demo interface. For real payouts you need server-side processing.</footer>
+</main>
+
+<!-- Apps Share Modal -->
+<div id="shareModal" class="modal" aria-hidden="true">
+  <div class="modal-box">
+    <h3>Share via</h3>
+    <div class="share-grid">
+      <div class="share-item" id="s-whatsapp"><i class="fa-brands fa-whatsapp" style="color:#25D366;font-size:26px"></i><div class="small">WhatsApp</div></div>
+      <div class="share-item" id="s-telegram"><i class="fa-brands fa-telegram" style="color:#0088cc;font-size:26px"></i><div class="small">Telegram</div></div>
+      <div class="share-item" id="s-messenger"><i class="fa-brands fa-facebook-messenger" style="color:#1877f2;font-size:26px"></i><div class="small">Messenger</div></div>
+      <div class="share-item" id="s-instagram"><i class="fa-brands fa-instagram" style="color:#E1306C;font-size:26px"></i><div class="small">Instagram</div></div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:14px">
+      <button class="btn" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- App constants --- //
+  const RATES = { perReferral:250, perClick:17, daily:20, perVideo:100, whatsappBonus:480 };
+  const REQUIREMENTS = { lvl2:{watch:10, refer:2, clicks:5} };
+  REQUIREMENTS.lvl3 = { watch: Math.ceil(REQUIREMENTS.lvl2.watch*1.5), refer: Math.ceil(REQUIREMENTS.lvl2.refer*1.5), clicks: Math.ceil(REQUIREMENTS.lvl2.clicks*1.5)};
+  REQUIREMENTS.lvl4 = { watch: REQUIREMENTS.lvl2.watch*2, refer: REQUIREMENTS.lvl2.refer*2, clicks: REQUIREMENTS.lvl2.clicks*2 };
+  const WITHDRAW_MIN = 5000;
+
+  // --- Local state (persisted) --- //
+  const defaultState = {
+    name: 'User', balance:0, totalEarned:0, referrals:[], clicks:0, watched:{}, level:1, lastDaily:null, lastWhats:null, withdraws:[], notifications:[]
+  };
+  let state = JSON.parse(localStorage.getItem('cashzilla_state')||'null') || defaultState;
+  if(!state.refCode) state.refCode = 'CZ'+Math.floor(100000+Math.random()*899999);
+
+  // --- Helpers --- //
+  const $ = id => document.getElementById(id);
+  const fmt = n => '₹'+Number(n).toLocaleString('en-IN');
+
+  function save(){ localStorage.setItem('cashzilla_state', JSON.stringify(state)); render(); }
+  function notify(text){ state.notifications.push(text); if(state.notifications.length>120) state.notifications.shift(); save(); }
+
+  // --- Render UI --- //
+  function render(){
+    $('balance').innerText = state.balance? state.balance: '0';
+    $('totalEarned').innerText = state.totalEarned? state.totalEarned:'0';
+    $('referrals').innerText = state.referrals.length;
+    $('clicks').innerText = state.clicks;
+    $('refCode').innerText = state.refCode;
+    $('refLink').innerText = location.origin + location.pathname + '?ref=' + state.refCode;
+    $('userIdHeader').innerText = state.name;
+    $('levelTag').innerText = 'Level '+state.level;
+    $('referHistory').innerHTML = state.referrals.length? state.referrals.map(r=>`<div style="padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between"><div>${r.name}</div><div>${fmt(r.amount)}</div></div>`).join('') : '<div class="small muted">No referrals yet</div>';
+    $('withdrawHistory').innerHTML = state.withdraws.length? state.withdraws.map(w=>`<div style="padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;justify-content:space-between"><div>${w.method} → ${w.target}</div><div>${fmt(w.amount)}</div></div>`).join('') : '<div class="small muted">No withdraws yet</div>';
+    // progress bar
+    const p = computeProgress();
+    $('progressBar').style.width = Math.min(100,Math.round(p))+'%';
+  }
+
+  function computeProgress(){
+    const l = state.level; if(l>=4) return 100;
+    const req = l===1?REQUIREMENTS.lvl2:(l===2?REQUIREMENTS.lvl3:REQUIREMENTS.lvl4);
+    const watchCount = Object.keys(state.watched).length; const referCount = state.referrals.length; const clicks = state.clicks;
+    const p = ((watchCount/req.watch) + (referCount/req.refer) + (clicks/req.clicks))/3 * 100;
+    return Math.min(100,p);
+  }
+
+  // --- Tabs --- //
+  $('tabHome').addEventListener('click', ()=> showPage('homePage', 'tabHome'));
+  $('tabRefer').addEventListener('click', ()=> showPage('referPage', 'tabRefer'));
+  $('tabWatch').addEventListener('click', ()=> showPage('watchPage', 'tabWatch'));
+  $('tabWithdraw').addEventListener('click', ()=> showPage('withdrawPage', 'tabWithdraw'));
+
+  function showPage(pageId, btnId){
+    ['homePage','referPage','watchPage','withdrawPage'].forEach(id=> $(id).style.display = 'none');
+    ['tabHome','tabRefer','tabWatch','tabWithdraw'].forEach(id=> { if($(id)) $(id).classList.remove('active'); });
+    $(pageId).style.display = 'block'; if($(btnId)) $(btnId).classList.add('active');
+    // scroll up
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // --- Actions --- //
+  $('claimDaily').addEventListener('click', ()=>{
+    const today = (new Date()).toISOString().slice(0,10);
+    if(state.lastDaily === today){ alert('Daily login already claimed for today'); return; }
+    state.lastDaily = today; addEarning(RATES.daily, 'Daily Login');
+    save();
+  });
+
+  $('shareWhats').addEventListener('click', ()=>{
+    const today = (new Date()).toISOString().slice(0,10);
+    if(state.lastWhats === today){ alert('WhatsApp share already claimed today'); return; }
+    // open whatsapp prefilled message
+    const msg = encodeURIComponent(`🔥 अद्भुत अवसर!\\n\\nCashzilla - YouTube के लिए नया प्लेटफार्म\\n🎯 वीडियो देखकर पैसे कमाएं! 🎥\\n• ₹701 वेलकम बोनस प्राप्त करें\\n• रोजाना वीडियो देखें = रोजाना कमाएं 💰\\n• त्वरित भुगतान ⚡\\nअभी शामिल हों! ⬇️\\n${location.origin + location.pathname + '?ref=' + state.refCode}\\n✅ आधिकारिक यूट्यूब प्लेटफार्म\\n🔒 सुरक्षित और विश्वसनीय`);
+    window.open('https://wa.me/?text=' + msg, '_blank');
+    state.lastWhats = today; addEarning(RATES.whatsappBonus, 'WhatsApp share'); save();
+  });
+
+  $('generateRef').addEventListener('click', ()=>{
+    state.refCode = 'CZ' + Math.floor(100000 + Math.random()*899999); save(); alert('New referral code: '+state.refCode);
+  });
+
+  $('copyRef').addEventListener('click', ()=>{
+    navigator.clipboard.writeText($('refLink').innerText); alert('Referral link copied');
+  });
+
+  // share modal
+  const shareModal = $('shareModal');
+  $('shareApps').addEventListener('click', ()=> openShareModal());
+  $('closeModalBtn').addEventListener('click', ()=> closeShareModal());
+
+  function openShareModal(){
+    shareModal.classList.add('show');
+    const msg = encodeURIComponent(`🔥 Join CashZilla! Earn by watching videos. ${location.origin + location.pathname + '?ref=' + state.refCode}`);
+    // set links for click handlers
+    $('s-whatsapp').onclick = ()=> window.open('https://wa.me/?text='+msg,'_blank');
+    $('s-telegram').onclick = ()=> window.open('https://t.me/share/url?url='+encodeURIComponent(location.origin + location.pathname + '?ref=' + state.refCode)+'&text='+msg,'_blank');
+    $('s-messenger').onclick = ()=> window.open('fb-messenger://share?link='+encodeURIComponent(location.origin + location.pathname + '?ref=' + state.refCode),'_blank');
+    $('s-instagram').onclick = ()=> window.open('instagram://direct','_blank');
+  }
+  function closeShareModal(){ shareModal.classList.remove('show'); }
+
+  function addEarning(amount, reason){
+    state.balance += amount; state.totalEarned += amount; notify('+'+fmt(amount)+' — '+reason);
+  }
+
+  // Watch & Earn
+  $('watchBtn').addEventListener('click', ()=>{
+    // select one random video
+    const videos = [
+      'https://youtu.be/f2SCN87882g?si=7Y_C2nMMP3RqhIAy',
+      'https://youtu.be/cdtHYN8uulc?si=xsqs15Qbs5xwhhg1'
+    ];
+    const vid = videos[Math.floor(Math.random()*videos.length)];
+    const win = window.open(vid, '_blank', 'noopener');
+    // 6 minutes
+    let remaining = 360;
+    $('watchTimer').innerText = formatTime(remaining);
+    const t = setInterval(()=>{
+      if(win.closed){ clearInterval(t); $('watchTimer').innerText = 'Video closed early — no reward'; return; }
+      remaining--;
+      $('watchTimer').innerText = formatTime(remaining);
+      if(remaining<=0){ clearInterval(t); try{ win.close(); }catch(e){} addEarning(RATES.perVideo, 'Watched 6 min'); state.watched[vid]=true; save(); $('watchTimer').innerText = 'Completed — ₹100 added'; }
+    },1000);
+  });
+
+  function formatTime(s){
+    const m = Math.floor(s/60); const sec = s%60;
+    return 'Time left: ' + m + ':' + (sec<10? '0'+sec: sec);
+  }
+
+  // Withdraw
+  $('requestWithdraw').addEventListener('click', ()=>{
+    const amt = Number($('withdrawAmount').value || 0);
+    const method = $('withdrawMethod').value;
+    const target = $('withdrawTarget').value.trim();
+    if(!amt || amt<=0){ alert('Enter valid amount'); return; }
+    if(state.level < 4){ alert('Reach Level 4 to withdraw'); return; }
+    if(state.balance < WITHDRAW_MIN){ alert('Minimum balance ₹'+WITHDRAW_MIN+' required'); return; }
+    if(amt > state.balance){ alert('Insufficient balance'); return; }
+    state.balance -= amt; state.withdraws.push({amount:amt,method,target,time:Date.now()}); notify('Withdraw requested: ₹'+amt); save(); alert('Withdraw requested — admin will process');
+  });
+
+  // Referral click via url param
+  (function handleQuery(){ const qp = new URLSearchParams(location.search); const r = qp.get('ref'); if(r && r!==state.refCode){ // treat as click/referral demo
+      state.clicks +=1; addEarning(RATES.perClick,'Referral click'); state.referrals.push({name:'RefUser'+state.clicks, amount:RATES.perReferral, time:Date.now()}); save();
+    }})();
+
+  // Level up check after save
+  function checkLevelUp(){ const l = state.level; if(l>=4) return; const req = l===1?REQUIREMENTS.lvl2:(l===2?REQUIREMENTS.lvl3:REQUIREMENTS.lvl4); const watchCount = Object.keys(state.watched).length; const referCount = state.referrals.length; const clicks = state.clicks; if(watchCount>=req.watch && referCount>=req.refer && clicks>=req.clicks){ state.level +=1; notify('Reached Level '+state.level); save(); }}  
+
+  // initial render
+  render();
+
+  // expose helpers to console for debugging
+  window._CZ = { state, save };
+
+</script>
+
+</body>
+</html>
